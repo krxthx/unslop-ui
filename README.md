@@ -8,44 +8,35 @@ An opinionated, research-informed UI skill for AI assistants. Less badge confett
 
 ## Install
 
-```sh
-git clone https://github.com/krxthx/unslop-ui.git
-cd unslop-ui
-```
-
-### Codex
-
-From the cloned repository, copy the skill to your application's skill directory:
+For compatible coding agents, try the Skills CLI:
 
 ```sh
-mkdir -p /path/to/app/.agents/skills
-cp -R unslop-ui /path/to/app/.agents/skills/unslop-ui
+npx skills add krxthx/unslop-ui
 ```
 
-For personal use, copy to ~/.agents/skills/unslop-ui instead. Invoke with $unslop-ui or describe the task. See [Codex skills](https://developers.openai.com/codex/skills).
-
-### Claude Code
+Or use our shell installer (macOS, Linux, WSL; requires Bash and curl). Run from your application directory:
 
 ```sh
-mkdir -p /path/to/app/.claude/skills
-cp -R unslop-ui /path/to/app/.claude/skills/unslop-ui
+curl -fsSL https://raw.githubusercontent.com/krxthx/unslop-ui/main/install.sh | bash
 ```
 
-For personal use, copy to ~/.claude/skills/unslop-ui instead. Invoke with /unslop-ui. See [Claude Code skills](https://code.claude.com/docs/en/skills).
-
-### ChatGPT and Claude
-
-From the cloned repository:
+Installs for both Codex and Claude Code in the current project. For just one agent or a personal installation:
 
 ```sh
-zip -r unslop-ui.zip unslop-ui
+curl -fsSL https://raw.githubusercontent.com/krxthx/unslop-ui/main/install.sh | bash -s -- --agent codex --global
 ```
 
-Upload the ZIP through the custom Skills interface where available. Product support and account eligibility vary. If custom skills are unavailable, attach the skill and reference files to a conversation or project and instruct the assistant to follow them.
+Use `--agent claude` for Claude Code; omit `--global` for project scope. Existing skill directories are left untouched. The installer downloads a pinned snapshot of the skill. Review [install.sh](install.sh) before executing remote code.
+
+Invoke with `$unslop-ui` in Codex or `/unslop-ui` in Claude Code.
+
+### ChatGPT and Claude (web)
+
+Download the repository ZIP from [GitHub](https://github.com/krxthx/unslop-ui/archive/refs/heads/main.zip), extract it, and ZIP the inner `unslop-ui` skill folder (containing SKILL.md and references). Upload through the custom Skills interface where supported. Otherwise attach the skill and references to a conversation or project as instructions. Web app support varies by account.
 
 ### Other agents
 
-Copy the inner unslop-ui folder into the tool's documented skill directory if it supports the [Agent Skills specification](https://agentskills.io/specification). Otherwise use the files as explicit instructions. Installation paths and invocation behavior vary by tool.
+Use the Skills CLI where supported or follow your tool's [Agent Skills](https://agentskills.io/specification) installation guidance.
 
 ## Use
 
